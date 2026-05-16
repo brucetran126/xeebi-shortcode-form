@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xeebi ShortCode Request Form</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #f0f0f4;
+    color: #333;
+    min-height: 100vh;
+    padding: 32px 16px;
+  }
+
+  .form-wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 32px rgba(26,26,46,0.10), 0 1px 4px rgba(0,0,0,0.04);
+    overflow: hidden;
+  }
+
+  /* ── Header ── */
+  .form-header {
+    background: #1A1A2E;
+    padding: 30px 32px 24px;
+  }
+  .form-header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.01em;
+  }
+  .form-header p {
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: #AAAACC;
+  }
+  .form-header .req-star { color: #E94560; font-weight: 700; }
+
+  /* ── Section headers ── */
+  .section-header {
+    background: #16213E;
+    padding: 12px 28px;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .section-header .icon,
+  .section-header .title {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .section-header .subtitle {
+    color: #AAAACC;
+    font-size: 11.5px;
+    font-weight: 400;
+  }
+
+  /* ── Field rows ── */
+  .field-row {
+    display: grid;
+    grid-template-columns: minmax(200px, 280px) 1fr;
+    align-items: start;
+    gap: 12px;
+    padding: 10px 28px;
+    min-height: 48px;
+    border-left: 3px solid transparent;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .field-row.alt { background: #F5F5F5; }
+  .field-row.error {
+    background: #fff5f5;
+    border-left-color: #E94560;
+  }
+
+  .field-label {
+    padding-top: 9px;
+    line-height: 1.4;
+  }
+  .field-label .name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+  }
+  .field-label .req { color: #E94560; font-weight: 700; margin-left: 4px; font-size: 14px; }
+  .field-label .helper {
+    font-size: 11px;
+    color: #888;
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+  .field-label .err-msg {
+    font-size: 11px;
+    color: #E94560;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  /* ── Inputs ── */
+  .input-wrap { position: relative; }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="url"],
+  input[type="tel"],
+  input[type="date"],
+  input[type="number"],
+  textarea,
+  select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1.5px solid #ccc;
+    border-radius: 7px;
+    font-size: 13px;
+    font-family: inherit;
+    color: #333;
+    background: #fff;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: #4a6fa5;
+    box-shadow: 0 0 0 3px rgba(74,111,165,0.08);
+  }
+  input.has-error, textarea.has-error, select.has-error {
+    border-color: #E94560;
+  }
+
+  select {
+    appearance: none;
+    padding-right: 34px;
+    background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    cursor: pointer;
+  }
+  select:invalid, select option[value=""] { color: #888; }
+
+  textarea {
+    resize: vertical;
+    min-height: 64px;
+  }
+
+  .char-counter {
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 3px;
+    text-align: right;
+  }
+  .char-counter.ok { color: #888; }
+  .char-counter.warn { color: #cc8800; }
+  .char-counter.over { color: #E94560; }
+
+  /* ── Footer ── */
+  .form-footer {
+    background: #F5F5F5;
+    border-top: 1px solid #e0e0e0;
+    padding: 20px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .form-footer .note {
+    font-size: 12px;
+    color: #888;
+  }
+  .form-footer .note .req-star { color: #E94560; font-weight: 700; }
+
+  .btn-submit {
+    padding: 13px 36px;
+    background: #16213E;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    transition: background 0.15s;
+  }
+  .btn-submit:hover { background: #1A1A2E; }
+
+  /* ── Success ── */
+  .success-screen {
+    text-align: center;
+    padding: 60px 32px;
+  }
+  .success-icon {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: rgba(74,222,128,0.12);
+    margin: 0 auto 18px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .success-screen h2 {
+    font-size: 22px; font-weight: 700; color: #1A1A2E; margin-bottom: 10px;
+  }
+  .success-screen p {
+    font-size: 14px; color: #555; line-height: 1.7; max-width: 460px; margin: 0 auto 28px;
+  }
+  .btn-reset {
+    padding: 12px 32px;
+    background: #16213E;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 640px) {
+    body { padding: 12px 6px; }
+    .field-row {
+      grid-template-columns: 1fr;
+      padding: 12px 18px;
+      gap: 6px;
+    }
+    .field-label { padding-top: 0; }
+    .form-header, .section-header, .form-footer { padding-left: 18px; padding-right: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="form-wrap" id="formWrap">
+  <!-- Header -->
+  <div class="form-header">
+    <h1>Xeebi ShortCode Request Form</h1>
+    <p>Complete all fields marked <span class="req-star">*</span> and return to Xeebi Mobile Inc</p>
+  </div>
+
+  <!-- Form -->
+  <form id="xeebiForm" novalidate>
+    <!-- populated by JS -->
+  </form>
+
+  <!-- Footer -->
+  <div class="form-footer">
+    <span class="note"><span class="req-star">*</span> Required field &nbsp;|&nbsp; Return completed form to Xeebi Mobile Inc</span>
+    <button type="button" class="btn-submit" onclick="submitForm()">Submit Request</button>
+  </div>
+</div>
+
+<!-- Success screen (hidden) -->
+<div class="form-wrap" id="successScreen" style="display:none;">
+  <div class="form-header">
+    <h1>Xeebi ShortCode Request Form</h1>
+    <p>Submission confirmation</p>
+  </div>
+  <div class="success-screen">
+    <div class="success-icon">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+    </div>
+    <h2>Thank You!</h2>
+    <p>Your ShortCode request has been submitted successfully. Our team will review your information and reach out within 1–2 business days. Please ensure all attachments referenced in Section ⑦ are sent separately to your Xeebi Mobile Inc contact.</p>
+    <button type="button" class="btn-reset" onclick="resetForm()">Submit Another Request</button>
+  </div>
+</div>
+
+<script>
+const SECTIONS = [
+  {
+    icon: "①", title: "Program Basics", subtitle: "",
+    fields: [
+      { key: "programName", label: "Program Name", required: true },
+      { key: "shortCode", label: "Short Code (if assigned)", helper: "Leave blank if not yet assigned" },
+      { key: "programUrl", label: "Program URL", helper: "Public-facing landing page URL" },
+      { key: "programTcUrl", label: "Program T&Cs URL", required: true, helper: "SMS Terms must be published here before carrier certification" },
+      { key: "briefSubmissionDate", label: "Brief Submission Date", required: true, type: "date" },
+      { key: "targetTestingDate", label: "Target Testing Date", type: "date" },
+      { key: "commercialLaunchDate", label: "Commercial Launch Date", type: "date" }
+    ]
+  },
+  {
+    icon: "②", title: "Company Details", subtitle: "(Company 1 = Xeebi's Customer)",
+    fields: [
+      { key: "companyName", label: "Company Name", required: true },
+      { key: "companyAddress", label: "Company Address", required: true },
+      { key: "companyPhone", label: "Company Phone #", required: true, helper: "Must match rows 12, 17 & 67 in original form", type: "tel" },
+      { key: "pocNameEmail", label: "Point of Contact Name & Email", required: true, helper: "Must be an actual email address" },
+      { key: "companyWebsite", label: "Company Website URL", required: true },
+      { key: "customerCareUrl", label: "Customer Care URL", helper: "At least one customer care contact required" },
+      { key: "customerCareEmail", label: "Customer Care Email", helper: "Must be a real email address", type: "email" },
+      { key: "customerCarePhone", label: "Customer Care Toll-Free Phone", type: "tel" }
+    ]
+  },
+  {
+    icon: "③", title: "Program Configuration", subtitle: "",
+    fields: [
+      { key: "programRating", label: "Program Rating", required: true, helper: "Standard Rated / FTEU / Extension", type: "select", options: ["Standard Rated", "FTEU", "Extension"] },
+      { key: "recurrence", label: "Recurrence", required: true, helper: "Subscription OR Transaction", type: "select", options: ["Subscription", "Transaction"] },
+      { key: "messageType", label: "Message Type", required: true, helper: "SMS OR MMS", type: "select", options: ["SMS", "MMS"] },
+      { key: "programType", label: "Program Type", required: true, helper: "New Program / Modified Program / Migration", type: "select", options: ["New Program", "Modified Program", "Migration"] },
+      { key: "contentTypes", label: "Content Type(s)", required: true, helper: "e.g. Account Notifications, Marketing, OTP, Loyalty…" }
+    ]
+  },
+  {
+    icon: "④", title: "Volume & Usage Estimates", subtitle: "",
+    fields: [
+      { key: "totalMtPerMonth", label: "Total MT Messages Per Month", required: true, helper: "Ballpark estimate for carriers" },
+      { key: "estTotalSubs", label: "Estimated Total Subscribers", required: true },
+      { key: "avgMtPerSub", label: "Avg MTs per Subscriber / Month", required: true },
+      { key: "avgMoPerSub", label: "Avg MOs per Subscriber / Month", required: true },
+      { key: "rampUpTime", label: "Estimated Ramp-Up Time", required: true, helper: "e.g. 1–3 months (transition) or 12–18 months (new)" },
+      { key: "programDuration", label: "How Long Will Program Run?", required: true },
+      { key: "trafficSpikes", label: "Planned Traffic Spikes? (Y/N)", required: true, helper: "e.g. billing reminders, appointment alerts", type: "select", options: ["Yes", "No"] },
+      { key: "trafficSpikeDetails", label: "Traffic Spike Details", helper: "If yes above, describe timing/frequency", type: "textarea" }
+    ]
+  },
+  {
+    icon: "⑤", title: "Program Description", subtitle: "",
+    fields: [
+      { key: "howUsed", label: "How will the Short Code be used?", required: true, helper: "List all use cases consistently", type: "textarea" },
+      { key: "whyUsed", label: "Why will the Short Code be used?", required: true, type: "textarea" },
+      { key: "callToAction", label: "Call to Action (how subscribers opt in)", required: true, helper: "Must match message text exactly", type: "textarea" },
+      { key: "optInMethod", label: "Opt-In Method", required: true, helper: "Keyword / IVR / Web URL", type: "select", options: ["Keyword", "IVR", "Web URL"] },
+      { key: "optInKeyword", label: "Opt-In Keyword", required: true, helper: "Letters only — no numbers" }
+    ]
+  },
+  {
+    icon: "⑥", title: "Required Messages", subtitle: "(all must be ≤ 160 characters)",
+    fields: [
+      { key: "confirmationMsg", label: "Confirmation Message (MT)", required: true, helper: "Sent after subscriber opts in", maxLen: 160 },
+      { key: "helpMsg", label: "Help Message (MT)", required: true, helper: "Phone/email must match company details", maxLen: 160 },
+      { key: "stopMsg", label: "Opt-Out / STOP Message (MT)", required: true, helper: "STOP, END, CANCEL, UNSUBSCRIBE, QUIT all must work", maxLen: 160 },
+      { key: "exMt1", label: "Example MT1 (outbound message)", required: true, helper: "Example of a typical message subscriber receives", maxLen: 160 },
+      { key: "exMo1", label: "Example MO1 (subscriber reply)", required: true, maxLen: 160 },
+      { key: "exMt2", label: "Example MT2 (follow-up)", required: true, maxLen: 160 },
+      { key: "exMo2", label: "Example MO2 (subscriber reply)", required: true, maxLen: 160 }
+    ]
+  },
+  {
+    icon: "⑦", title: "Attachments & Additional Info", subtitle: "",
+    fields: [
+      { key: "cscaReceipt", label: "CSCA Lease Receipt attached?", required: true, helper: "Must be receipt — invoices not accepted", type: "select", options: ["Yes", "No"] },
+      { key: "ctaScreenshot", label: "Call-to-Action screenshot attached?", required: true, helper: "Must match opt-in text exactly", type: "select", options: ["Yes", "No"] },
+      { key: "migrationLetter", label: "Migration Letter attached?", helper: "Required for migrations only", type: "select", options: ["Yes", "No", "N/A"] },
+      { key: "additionalScreenshots", label: "Additional screenshots / MMS examples?", type: "textarea" },
+      { key: "otherNotes", label: "Any other notes for Xeebi Mobile Inc?", type: "textarea" }
+    ]
+  }
+];
+
+// ── Build Form ──
+function buildForm() {
+  const form = document.getElementById('xeebiForm');
+  let html = '';
+
+  SECTIONS.forEach(sec => {
+    html += `<div class="section-header">
+      <span class="icon">${sec.icon}</span>
+      <span class="title">${sec.title}</span>
+      ${sec.subtitle ? `<span class="subtitle">${sec.subtitle}</span>` : ''}
+    </div>`;
+
+    sec.fields.forEach((f, fi) => {
+      const alt = fi % 2 === 1 ? ' alt' : '';
+      const reqStar = f.required ? '<span class="req">*</span>' : '';
+      const helperHtml = f.helper ? `<div class="helper">${f.helper}</div>` : '';
+
+      let inputHtml = '';
+      if (f.type === 'select') {
+        const opts = f.options.map(o => `<option value="${o}">${o}</option>`).join('');
+        inputHtml = `<select id="${f.key}" data-key="${f.key}"><option value="">Select…</option>${opts}</select>`;
+      } else if (f.type === 'textarea') {
+        inputHtml = `<div class="input-wrap"><textarea id="${f.key}" data-key="${f.key}" rows="3" ${f.maxLen ? `maxlength="${f.maxLen}"` : ''}></textarea>`;
+        if (f.maxLen) inputHtml += `<div class="char-counter ok" id="cc-${f.key}">0/${f.maxLen}</div>`;
+        inputHtml += '</div>';
+      } else {
+        const inputType = f.type || 'text';
+        inputHtml = `<div class="input-wrap"><input type="${inputType}" id="${f.key}" data-key="${f.key}" ${f.maxLen ? `maxlength="${f.maxLen}"` : ''}>`;
+        if (f.maxLen) inputHtml += `<div class="char-counter ok" id="cc-${f.key}">0/${f.maxLen}</div>`;
+        inputHtml += '</div>';
+      }
+
+      html += `<div class="field-row${alt}" id="row-${f.key}">
+        <div class="field-label">
+          <span class="name">${f.label}</span>${reqStar}
+          ${helperHtml}
+          <div class="err-msg" id="err-${f.key}" style="display:none;"></div>
+        </div>
+        <div>${inputHtml}</div>
+      </div>`;
+    });
+  });
+
+  form.innerHTML = html;
+
+  // Attach char counter listeners
+  SECTIONS.forEach(sec => {
+    sec.fields.forEach(f => {
+      if (f.maxLen) {
+        const el = document.getElementById(f.key);
+        if (el) {
+          el.addEventListener('input', () => updateCharCounter(f.key, f.maxLen));
+        }
+      }
+    });
+  });
+}
+
+function updateCharCounter(key, max) {
+  const el = document.getElementById(key);
+  const cc = document.getElementById('cc-' + key);
+  if (!el || !cc) return;
+  const len = el.value.length;
+  cc.textContent = `${len}/${max}`;
+  cc.className = 'char-counter ' + (len > max ? 'over' : len > max * 0.85 ? 'warn' : 'ok');
+}
+
+// ── Validate ──
+function validate() {
+  let firstErr = null;
+  let valid = true;
+
+  SECTIONS.forEach(sec => {
+    sec.fields.forEach(f => {
+      const el = document.getElementById(f.key);
+      const row = document.getElementById('row-' + f.key);
+      const errEl = document.getElementById('err-' + f.key);
+      if (!el || !row || !errEl) return;
+
+      let msg = '';
+      const val = el.value.trim();
+      if (f.required && !val) msg = 'Required';
+      else if (f.maxLen && el.value.length > f.maxLen) msg = `Max ${f.maxLen} characters`;
+
+      if (msg) {
+        row.classList.add('error');
+        el.classList.add('has-error');
+        errEl.textContent = msg;
+        errEl.style.display = 'block';
+        valid = false;
+        if (!firstErr) firstErr = row;
+      } else {
+        row.classList.remove('error');
+        el.classList.remove('has-error');
+        errEl.style.display = 'none';
+      }
+    });
+  });
+
+  if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  return valid;
+}
+
+// ── Collect Data ──
+function collectData() {
+  const data = {};
+  SECTIONS.forEach(sec => {
+    sec.fields.forEach(f => {
+      const el = document.getElementById(f.key);
+      if (el) data[f.key] = el.value;
+    });
+  });
+  return data;
+}
+
+// ╔══════════════════════════════════════════════════════════════╗
+// ║  SUPABASE CONFIG — paste your project URL and anon key     ║
+// ╚══════════════════════════════════════════════════════════════╝
+const SUPABASE_URL = 'https://zztrrnlwwcsgircnznwk.supabase.co';   // ← replace
+const SUPABASE_ANON_KEY = 'sb_publishable_lk_2RXTQgDKgOS4JMYjjnQ_jJYcBN8l';                    // ← replace
+
+// ── Submit ──
+async function submitForm() {
+  if (!validate()) return;
+
+  const data = collectData();
+  const submitBtn = document.querySelector('.btn-submit');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Submitting…';
+
+  try {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/shortcode_requests`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({
+        program_name: data.programName || null,
+        short_code: data.shortCode || null,
+        program_url: data.programUrl || null,
+        program_tc_url: data.programTcUrl || null,
+        brief_submission_date: data.briefSubmissionDate || null,
+        target_testing_date: data.targetTestingDate || null,
+        commercial_launch_date: data.commercialLaunchDate || null,
+        company_name: data.companyName || null,
+        company_address: data.companyAddress || null,
+        company_phone: data.companyPhone || null,
+        poc_name_email: data.pocNameEmail || null,
+        company_website: data.companyWebsite || null,
+        customer_care_url: data.customerCareUrl || null,
+        customer_care_email: data.customerCareEmail || null,
+        customer_care_phone: data.customerCarePhone || null,
+        program_rating: data.programRating || null,
+        recurrence: data.recurrence || null,
+        message_type: data.messageType || null,
+        program_type: data.programType || null,
+        content_types: data.contentTypes || null,
+        total_mt_per_month: data.totalMtPerMonth || null,
+        est_total_subs: data.estTotalSubs || null,
+        avg_mt_per_sub: data.avgMtPerSub || null,
+        avg_mo_per_sub: data.avgMoPerSub || null,
+        ramp_up_time: data.rampUpTime || null,
+        program_duration: data.programDuration || null,
+        traffic_spikes: data.trafficSpikes || null,
+        traffic_spike_details: data.trafficSpikeDetails || null,
+        how_used: data.howUsed || null,
+        why_used: data.whyUsed || null,
+        call_to_action: data.callToAction || null,
+        opt_in_method: data.optInMethod || null,
+        opt_in_keyword: data.optInKeyword || null,
+        confirmation_msg: data.confirmationMsg || null,
+        help_msg: data.helpMsg || null,
+        stop_msg: data.stopMsg || null,
+        ex_mt1: data.exMt1 || null,
+        ex_mo1: data.exMo1 || null,
+        ex_mt2: data.exMt2 || null,
+        ex_mo2: data.exMo2 || null,
+        csca_receipt: data.cscaReceipt || null,
+        cta_screenshot: data.ctaScreenshot || null,
+        migration_letter: data.migrationLetter || null,
+        additional_screenshots: data.additionalScreenshots || null,
+        other_notes: data.otherNotes || null
+      })
+    });
+
+    if (response.ok) {
+      showSuccess();
+    } else {
+      const err = await response.json();
+      console.error('Supabase error:', err);
+      alert('Submission failed. Please try again or contact support.');
+    }
+  } catch (e) {
+    console.error('Network error:', e);
+    alert('Network error — please check your connection and try again.');
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit Request';
+  }
+}
+
+function showSuccess() {
+  document.getElementById('formWrap').style.display = 'none';
+  document.getElementById('successScreen').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetForm() {
+  document.getElementById('successScreen').style.display = 'none';
+  document.getElementById('formWrap').style.display = 'block';
+  document.getElementById('xeebiForm').reset ? document.getElementById('xeebiForm').reset() : buildForm();
+  // Clear all errors
+  document.querySelectorAll('.field-row').forEach(r => r.classList.remove('error'));
+  document.querySelectorAll('.has-error').forEach(r => r.classList.remove('has-error'));
+  document.querySelectorAll('[id^="err-"]').forEach(r => r.style.display = 'none');
+  document.querySelectorAll('.char-counter').forEach(r => { r.textContent = '0/160'; r.className = 'char-counter ok'; });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Init
+buildForm();
+</script>
+</body>
+</html>
