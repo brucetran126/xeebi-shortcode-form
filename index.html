@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Xeebi ShortCode Request Form</title>
+<title>Xeebi Mobile Inc | ShortCode Request Form</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,6 +28,16 @@
   .form-header {
     background: #1A1A2E;
     padding: 30px 32px 24px;
+  }
+  .form-header .logo-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  .form-header .logo-row img {
+    height: 36px;
+    width: auto;
   }
   .form-header h1 {
     font-size: 22px;
@@ -235,7 +245,10 @@
 <div class="form-wrap" id="formWrap">
   <!-- Header -->
   <div class="form-header">
-    <h1>Xeebi ShortCode Request Form</h1>
+    <div class="logo-row">
+      <img src="https://cdn.prod.website-files.com/60298e2a98d117786049e6af/67a1cb1f8a205f6b25dc2d5e_xeebi_logo_300x100-w%2Bc.svg" alt="Xeebi Logo">
+    </div>
+    <h1>ShortCode Request Form</h1>
     <p>Complete all fields marked <span class="req-star">*</span> and return to Xeebi Mobile Inc</p>
   </div>
 
@@ -246,7 +259,12 @@
 
   <!-- Footer -->
   <div class="form-footer">
-    <span class="note"><span class="req-star">*</span> Required field &nbsp;|&nbsp; Return completed form to Xeebi Mobile Inc</span>
+    <div>
+      <span class="note"><span class="req-star">*</span> Required field</span>
+      <div style="font-size:11px; color:#999; margin-top:6px;">
+        Xeebi Mobile Inc &nbsp;|&nbsp; 450 Newport Center Drive Suite 570, Newport Beach, CA 92660 &nbsp;|&nbsp; 1-888-889-3304 &nbsp;|&nbsp; sales@xeebi.ai
+      </div>
+    </div>
     <button type="button" class="btn-submit" onclick="submitForm()">Submit Request</button>
   </div>
 </div>
@@ -254,7 +272,10 @@
 <!-- Success screen (hidden) -->
 <div class="form-wrap" id="successScreen" style="display:none;">
   <div class="form-header">
-    <h1>Xeebi ShortCode Request Form</h1>
+    <div class="logo-row">
+      <img src="https://cdn.prod.website-files.com/60298e2a98d117786049e6af/67a1cb1f8a205f6b25dc2d5e_xeebi_logo_300x100-w%2Bc.svg" alt="Xeebi Logo">
+    </div>
+    <h1>ShortCode Request Form</h1>
     <p>Submission confirmation</p>
   </div>
   <div class="success-screen">
